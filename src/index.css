@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1a1a1a;
+  --color-brand-blue: #62a0d0;
+  --color-brand-green: #2a9d5c;
+  --color-brand-teal: #007a55;
+  --color-brand-yellow: #e8c23a;
+  --color-line: #e3e6ea;
+  --color-soft: #f5f7f9;
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-card: 14px;
+}
+
+/* Colours for a dark mode are defined here. There is no switch yet. */
+:root[data-theme="dark"] {
+  --color-ink: #f2f4f6;
+  --color-line: #33383e;
+  --color-soft: #1f2328;
+}
+
+html,
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  transition: border-color 0.15s;
+}
+a.card:hover,
+button.card:hover {
+  border-color: var(--color-brand-teal);
+}
+
+.btn {
+  min-height: 56px;
+  border-radius: var(--radius-card);
+  padding: 0 20px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: var(--color-brand-teal);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-brand-teal);
+  border-color: var(--color-brand-teal);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #006446;
+}
+.btn-danger {
+  color: #b42318;
+  border-color: #f0c5c0;
+}
+
+.field {
+  min-height: 52px;
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  padding: 0 14px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 16px;
+}
+textarea.field {
+  padding: 12px 14px;
+  min-height: 96px;
+}
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Print: show only the cover sheet. */
+.cover-only {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cover-only,
+  .cover-only * {
+    visibility: visible;
+  }
+  .cover-only {
+    display: block;
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+  }
+}
